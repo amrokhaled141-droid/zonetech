@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TECH ZONE - متجر الإلكترونيات</title>
+
+    <link rel="stylesheet" href="style1.css">
+   
+
+    <link rel="stylesheet" href="accessibility.css">
+
+<style>
+.protected-content {
+    pointer-events: auto;
+    cursor: default;
+}
+
+::selection {
+    background: rgba(0, 0, 0, 0.1);
+    color: transparent;
+}
+
+::-moz-selection {
+    background: rgba(0, 0, 0, 0.1);
+    color: transparent;
+}
+
+.protection-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999998;
+    pointer-events: none;
+}
+
+/* منع فحص العناصر */
+[data-protected="true"] {
+    unicode-bidi: bidi-override;
+    direction: rtl;
+}
+
+/* تشفير مرئي للنصوص المهمة */
+.encrypted-text {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+</style>
+
+
+</head>
+
+<body>
+
+
+<script>
+
+(function() {
+    'use strict';
+    
+    // ⚡ تتبع محاولات الاختراق
+    let hackAttempts = 0;
+    const maxAttempts = 3;
+    
+    // 🔐 منع فتح أدوات المطورين
+    function disableDevTools() {
+        // منع F12
+        document.onkeydown = function(e) {
+            if (e.keyCode === 123) { // F12
+                e.preventDefault();
+                showWarning('أدوات المطورين معطلة');
+                return false;
+            }
+            
+            // منع Ctrl+Shift+I (Chrome)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+                e.preventDefault();
+                showWarning('أدوات المطورين معطلة');
+                return false;
+            }
+            
+            // منع Ctrl+Shift+J (Console)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+                e.preventDefault();
+                showWarning('لوحة التحكم معطلة');
+                return false;
+            }
+            
+            // منع Ctrl+U (View Source)
+            if (e.ctrlKey && e.keyCode === 85) {
+                e.preventDefault();
+                showWarning('عرض المصدر معطل');
+                hackAttempts++;
+                checkHackAttempts();
+                return false;
+            }
+            
+            // منع Ctrl+S (Save Page)
+            if (e.ctrlKey && e.keyCode === 83) {
+                e.preventDefault();
+                showWarning('حفظ الصفحة معطل');
+                return false;
+            }
+        };
+        
+        // 🔍 اكتشاف فتح أدوات المطورين
+        const threshold = 160;
+        const checkDevTools = () => {
+            const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+            const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+            
+            if (widthThreshold || heightThreshold) {
+                document.body.innerHTML = '<h1 style="color:red;text-align:center;padding:50px;">🔒 النظام محمي - لا يمكن فتح أدوات المطورين</h1>';
+                document.body.style.backgroundColor = 'black';
+            }
+        };
+        
+        setInterval(checkDevTools, 1000);
+    }
+    
+    // 🖱️ منع النقر الأيمن
+    function disableRightClick() {
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            showWarning('النقر الأيمن معطل');
+            hackAttempts++;
+            checkHackAttempts();
+            return false;
+        });
+        
+        // منع سحب الصور والنصوص
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // منع التحديد
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+        
+        // منع النسخ
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            showWarning('النسخ معطل');
+            return false;
+        });
+    }
+    
+    // ⚠️ عرض تحذير للمستخدم
+    function showWarning(message) {
+        const warning = document.createElement('div');
+        warning.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #dc3545;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            z-index: 999999;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s;
+        `;
+        warning.innerHTML = `⚠️ ${message} - حقوق الطبع محفوظة ©`;
+        document.body.appendChild(warning);
+        
+        setTimeout(() => {
+            warning.style.animation = 'fadeOut 0.5s';
+            setTimeout(() => warning.remove(), 500);
+        }, 3000);
+    }
+    
+    // 🚨 التحقق من محاولات الاختراق
+    function checkHackAttempts() {
+        if (hackAttempts >= maxAttempts) {
+            document.body.innerHTML = `
+                <div style="
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 100vh;
+                    background: black;
+                    color: white;
+                    text-align: center;
+                    font-family: Arial, sans-serif;
+                ">
+                    <div>
+                        <h1 style="color: #dc3545; font-size: 3rem;">🚨 تنبيه أمني</h1>
+                        <p style="font-size: 1.5rem;">تم اكتشاف محاولات متعددة للوصول للأكواد المصدرية</p>
+                        <p>النظام محمي بحقوق الملكية الفكرية ©</p>
+                        <p>سيتم إعادة التوجيه خلال <span id="countdown">5</span> ثواني</p>
+                    </div>
+                </div>
+            `;
+            
+            let count = 5;
+            const countdownEl = document.getElementById('countdown');
+            const timer = setInterval(() => {
+                count--;
+                countdownEl.textContent = count;
+                if (count <= 0) {
+                    clearInterval(timer);
+                    window.location.href = 'about:blank';
+                }
+            }, 1000);
+        }
+    }
+    
+    // 🔄 تشويش الكود في الذاكرة
+    function obfuscateInMemory() {
+        // تشويش تعريف الدوال المهمة
+        const originalLog = console.log;
+        console.log = function(...args) {
+            if (args.some(arg => typeof arg === 'string' && 
+                (arg.includes('script') || arg.includes('http') || arg.includes('file')))) {
+                showWarning('محاولة تصيد معلومات');
+                return;
+            }
+            originalLog.apply(console, args);
+        };
+        
+        // إخفاء معلومات DOM
+        Object.defineProperty(document, 'childNodes', {
+            get: function() {
+                showWarning('محاولة وصول للمحتوى');
+                return [];
+            }
+        });
+    }
+    
+    // 🛡️ بدء نظام الحماية
+    function initProtection() {
+        disableDevTools();
+        disableRightClick();
+        obfuscateInMemory();
+        
+        // إضافة CSS للحماية
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(-20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+            
+            /* منع التحديد */
+            * {
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+            }
+            
+            /* السماح بالتحديد في حقول الإدخال فقط */
+            input, textarea {
+                -webkit-user-select: text;
+                -moz-user-select: text;
+                -ms-user-select: text;
+                user-select: text;
+            }
+            
+            /* إخفاء محتوى الصفحة عند الفحص */
+            body:has(div#dev-tools-detected) {
+                display: none !important;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // رسالة بدء الحماية
+        console.log('%c🔒 نظام حماية TECH ZONE مفعل', 'color: #28a745; font-size: 16px; font-weight: bold;');
+        console.log('%cجميع الحقوق محفوظة © - لا يسمح بالوصول للأكواد المصدرية', 'color: #dc3545;');
+    }
+    
+    // بدء التشغيل عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', initProtection);
+    window.addEventListener('load', initProtection);
+    
+})();
+</script>
+
+
+
+    <header>
+  
+        <div class="header-content">
+
+            <div class="logo">TECH<span>ZONE</span></div>
+
+            <nav>
+
+                <ul>
+
+                    <li><a href="#" class="active">الرئيسية</a></li>
+
+                    <li><a href="#products">المنتجات</a></li>
+
+                    <li><a href="#offers">العروض</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1>أحدث الأجهزة الإلكترونية بأفضل الأسعار</h1>
+
+            <p>اكتشف أحدث التقنيات من لابتوبات، هواتف، وأجهزة لوحية مع عروض حصرية وضمان يصل إلى 3 سنوات</p>
+
+            <a href="#products" class="btn">تسوق الآن</a>
+
+        </div>
+    </section>
+    
+    <div class="container">
+
+        <section id="products">
+
+            <h2 class="section-title">منتجاتنا المميزة</h2>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="category">الفئة:</label>
+                    <select id="category" onchange="filterProducts()">
+
+                        <option value="all">جميع الفئات</option>
+
+                        <option value="laptop">لابتوبات</option>
+                        <!-- خيار اللابتوبات -->
+                        <option value="phone">هواتف</option>
+                        <!-- خيار الهواتف -->
+                        <option value="tablet">أجهزة لوحية</option>
+                        <!-- خيار الأجهزة اللوحية -->
+                        <option value="accessory">إكسسوارات</option>
+                        <!-- خيار الإكسسوارات -->
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <!-- مجموعة فلتر نطاق السعر -->
+                    <label for="price-range">نطاق السعر:</label>
+                    <!-- تسمية لفلتر الأسعار -->
+                    <select id="price-range" onchange="filterProducts()">
+                        <!-- قائمة منسدلة لاختيار نطاق السعر -->
+                        <option value="all">جميع الأسعار</option>
+                        <!-- خيار عرض جميع الأسعار -->
+                        <option value="0-2000">حتى 2,000 جنيه</option>
+                        <!-- خيار عرض المنتجات حتى 2000 جنيه -->
+                        <option value="2000-5000">2,000 - 5,000 جنيه</option>
+                        <!-- خيار عرض المنتجات من 2000 إلى 5000 جنيه -->
+                        <option value="5000-15000">5,000 - 15,000 جنيه</option>
+                        <!-- خيار عرض المنتجات من 5000 إلى 15000 جنيه -->
+                        <option value="15000-30000">15,000 - 30,000 جنيه</option>
+                        <!-- خيار عرض المنتجات من 15000 إلى 30000 جنيه -->
+                        <option value="30000+">أكثر من 30,000 جنيه</option>
+                        <!-- خيار عرض المنتجات أكثر من 30000 جنيه -->
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <!-- مجموعة فلتر الماركة -->
+                    <label for="brand">الماركة:</label>
+                    <!-- تسمية لفلتر الماركات -->
+                    <select id="brand" onchange="filterProducts()">
+                        <!-- قائمة منسدلة لاختيار الماركة -->
+                        <option value="all">جميع الماركات</option>
+                        <!-- خيار عرض جميع الماركات -->
+                        <option value="apple">Apple</option>
+                        <!-- خيار عرض منتجات Apple -->
+                        <option value="samsung">Samsung</option>
+                        <!-- خيار عرض منتجات Samsung -->
+                        <option value="dell">Dell</option>
+                        <!-- خيار عرض منتجات Dell -->
+                        <option value="hp">HP</option>
+                        <!-- خيار عرض منتجات HP -->
+                        <option value="lenovo">Lenovo</option>
+                        <!-- خيار عرض منتجات Lenovo -->
+                        <option value="xiaomi">Xiaomi</option>
+                        <!-- خيار عرض منتجات Xiaomi -->
+                        <option value="huawei">Huawei</option>
+                        <!-- خيار عرض منتجات Huawei -->
+                        <option value="sony">Sony</option>
+                        <!-- خيار عرض منتجات Sony -->
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <!-- مجموعة فلتر الترتيب -->
+                    <label for="sort">ترتيب حسب:</label>
+                    <!-- تسمية لفلتر الترتيب -->
+                    <select id="sort" onchange="sortProducts()">
+                        <!-- قائمة منسدلة لاختيار طريقة الترتيب -->
+                        <option value="default">الإفتراضي</option>
+                        <!-- خيار الترتيب الافتراضي -->
+                        <option value="price-low">السعر: من الأقل للأعلى</option>
+                        <!-- خيار ترتيب المنتجات من الأقل سعراً للأعلى -->
+                        <option value="price-high">السعر: من الأعلى للأقل</option>
+                        <!-- خيار ترتيب المنتجات من الأعلى سعراً للأقل -->
+                        <option value="name">الإسم: أ-ي</option>
+                        <!-- خيار ترتيب المنتجات أبجدياً -->
+                    </select>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="products-container">
+            </div>
+        </section>
+        
+        <section id="offers">
+            <!-- قسم العروض الخاصة -->
+            <h2 class="section-title">عروض خاصة</h2>
+            <!-- عنوان قسم العروض -->
+            
+            <div class="discount-section">
+                <!-- قسم عرض الخصم -->
+                <h2>خصم 20% على أول طلب لك!</h2>
+                <!-- عنوان عرض الخصم -->
+                <p>استخدم الكود التالي للحصول على خصم 20% على طلبك الأول</p>
+                <!-- وصف عرض الخصم -->
+                <div class="discount-code">TECH20</div>
+
+                <p>العرض ساري حتى نهاية الشهر</p>
+                <!-- معلومات مدة العرض -->
+            </div>
+            
+            <div class="cart-summary">
+                <!-- قسم ملخص الطلب -->
+                <h3>ملخص الطلب</h3>
+                <!-- عنوان قسم الملخص -->
+                <div class="cart-items" id="cart-items">
+
+                </div>
+                <div class="cart-total" id="cart-total">المجموع: 0 جنيه</div>
+
+                <button class="btn" onclick="applyDiscount()">تطبيق الخصم</button>
+
+                <button class="btn" style="background-color: var(--secondary); margin-top: 10px;" onclick="checkout()">إتمام الطلب</button>
+
+            </div>
+        </section>
+        
+        <section id="about">
+            <!-- قسم من نحن -->
+            <h2 class="section-title">من نحن</h2>
+            <!-- عنوان قسم من نحن -->
+            <div class="about-section">
+                <!-- حاوية محتوى قسم من نحن -->
+                <p>مرحباً بكم في <strong>TECH ZONE</strong>، وجهتكم الأولى لشراء أحدث الأجهزة الإلكترونية والتقنية في مصر والوطن العربي.</p>
+                
+                <br>
+   
+                <p>نحن نؤمن بأن التكنولوجيا يجب أن تكون في متناول الجميع، لذلك نعمل جاهدين لتقديم أفضل المنتجات بأفضل الأسعار مع خدمة عملاء متميزة.</p>
+                <!-- فقرة عن رؤية الشركة -->
+                <br>
+                <!-- سطر فارغ للمسافات -->
+                <h3>لماذا تختار TECH ZONE؟</h3>
+                <!-- عنوان فرعي -->
+                <ul style="margin: 15px 0 15px 20px;">
+
+                    <li>أكبر تشكيلة من المنتجات الإلكترونية</li>
+                    <!-- عنصر قائمة بالميزة الأولى -->
+                    <li>أسعار تنافسية وجودة مضمونة</li>
+                    <!-- عنصر قائمة بالميزة الثانية -->
+                    <li>خدمة عملاء متاحة 24/7</li>
+                    <!-- عنصر قائمة بالميزة الثالثة -->
+                    <li>شحن سريع لكافة أنحاء مصر</li>
+                    <!-- عنصر قائمة بالميزة الرابعة -->
+                    <li>ضمان على جميع المنتجات يصل إلى 3 سنوات</li>
+                    <!-- عنصر قائمة بالميزة الخامسة -->
+                    <li>مراكز صيانة معتمدة في جميع المحافظات</li>
+                    <!-- عنصر قائمة بالميزة السادسة -->
+                </ul>
+                <p>فريق TECH ZONE مكون من مجموعة من الخبراء في مجال التكنولوجيا الذين يحرصون على اختيار أفضل المنتجات وأحدثها لتقديمها لعملائنا الكرام.</p>
+                <!-- فقرة عن فريق العمل -->
+            </div>
+        </section>
+        
+        <section id="contact">
+            <!-- قسم اتصل بنا -->
+            <h2 class="section-title">اتصل بنا</h2>
+            <!-- عنوان قسم اتصل بنا -->
+            <div class="contact-section">
+                <!-- حاوية محتوى قسم الاتصال -->
+                <p>يسعدنا تواصلكم معنا في أي وقت، فريق الدعم لدينا متاح للإجابة على استفساراتكم.</p>
+                <!-- رسالة ترحيبية -->
+                
+                <div class="contact-info">
+                    <!-- قسم معلومات الاتصال -->
+                    <div class="contact-item">
+                        <!-- عنصر اتصال واحد -->
+                        <div class="contact-icon">📞</div>
+                        <!-- أيقونة الهاتف (إيموجي) -->
+                        <div>
+                            <h4>الهاتف</h4>
+                            <!-- عنوان عنصر الاتصال -->
+                            <p>01155153148</p>
+                            <!-- رقم الهاتف -->
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <!-- عنصر اتصال البريد الإلكتروني -->
+                        <div class="contact-icon">✉️</div>
+                        <!-- أيقونة البريد الإلكتروني (إيموجي) -->
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <!-- عنوان عنصر الاتصال -->
+                            <p>info@techzone.com</p>
+                            <!-- البريد الإلكتروني -->
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <!-- عنصر اتصال العنوان -->
+                        <div class="contact-icon">📍</div>
+                        <!-- أيقونة العنوان (إيموجي) -->
+                        <div>
+                            <h4>العنوان</h4>
+                            <!-- عنوان عنصر الاتصال -->
+                            <p>قنا، مصر</p>
+                            <!-- العنوان -->
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <!-- عنصر اتصال ساعات العمل -->
+                        <div class="contact-icon">🕒</div>
+                        <!-- أيقونة الوقت (إيموجي) -->
+                        <div>
+                            <h4>ساعات العمل</h4>
+                            <!-- عنوان عنصر الاتصال -->
+                            <p>كل يوم: 9 ص - 11 م</p>
+                            <!-- ساعات العمل -->
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/201155153148" class="whatsapp-btn" target="_blank">
+
+                    <span>تواصل معنا على واتساب</span>
+                    <!-- نص الزر -->
+                    <span>📱</span>
+                    <!-- أيقونة واتساب (إيموجي) -->
+                </a>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <!-- 
+        قسم الفوتر - الجزء السفلي من الموقع الذي يحتوي عادة على:
+        - معلومات الاتصال
+        - روابط مهمة
+        - حقوق النشر
+        -->
+        <div class="footer-content">
+            <!-- حاوية محتوى الفوتر -->
+            <div class="footer-section">
+                <!-- قسم فرعي في الفوتر -->
+                <h3>عن TECH ZONE</h3>
+                <!-- عنوان القسم الفرعي -->
+                <p>متجر إلكتروني رائد في بيع الأجهزة الإلكترونية والهواتف الذكية بأفضل الأسعار وخدمة ما بعد البيع المميزة.</p>
+                <!-- وصف مختصر عن المتجر -->
+            </div>
+            
+            <div class="footer-section">
+                <!-- قسم الروابط السريعة -->
+                <h3>روابط سريعة</h3>
+                <!-- عنوان القسم الفرعي -->
+                <ul>
+                    <!-- قائمة بالروابط السريعة -->
+                    <li><a href="#">الرئيسية</a></li>
+                    <!-- 
+                    رابط الصفحة الرئيسية:
+                    href="#" → يبقى في نفس الصفحة
+                    -->
+                    <li><a href="#products">المنتجات</a></li>
+                    <!-- رابط يقود لقسم المنتجات -->
+                    <li><a href="#offers">العروض</a></li>
+                    <!-- رابط يقود لقسم العروض -->
+                    <li><a href="#about">من نحن</a></li>
+                    <!-- رابط يقود لقسم من نحن -->
+                    <li><a href="#contact">اتصل بنا</a></li>
+                    <!-- رابط يقود لقسم اتصل بنا -->
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <!-- قسم معلومات الاتصال في الفوتر -->
+                <h3>معلومات الاتصال</h3>
+                <!-- عنوان القسم الفرعي -->
+                <ul>
+                    <!-- قائمة بمعلومات الاتصال -->
+                    <li>العنوان: قنا، مصر</li>
+                    <!-- العنوان -->
+                    <li>الهاتف: 01155153148</li>
+                    <!-- رقم الهاتف -->
+                    <li>البريد الإلكتروني: info@techzone.com</li>
+                    <!-- البريد الإلكتروني -->
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <!-- قسم حقوق النشر -->
+            &copy; 2025 AMR KHALED. جميع الحقوق محفوظة.
+
+        </div>
+    </footer>
+    
+    <!-- نافذة تأكيد الطلب -->
+    <div id="confirmModal" class="modal">
+
+        <div class="modal-content">
+            <!-- محتوى النافذة المنبثقة -->
+            <div class="modal-header">
+                <!-- رأس النافذة المنبثقة -->
+                <h3 class="modal-title">تأكيد الطلب</h3>
+                <!-- عنوان النافذة المنبثقة -->
+                <button class="close-btn" onclick="closeConfirmModal()">&times;</button>
+
+                <div id="confirmModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">تأكيد الطلب</h3>
+            <button class="close-btn" onclick="closeConfirmModal()">&times;</button>
+        </div>
+        
+        <!-- قسم معلومات المستخدم -->
+        <div class="user-info-section">
+            <h4 style="margin-bottom: 15px; color: var(--dark);">معلومات التوصيل</h4>
+            
+            <div class="form-group">
+                <label for="userName">الاسم الكامل:</label>
+                <input type="text" id="userName" placeholder="أدخل اسمك الكامل" class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <label for="userPhone">رقم الهاتف:</label>
+                <input type="tel" id="userPhone" placeholder="مثال: 01155153148" class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <label for="userAddress">عنوان المنزل:</label>
+                <textarea id="userAddress" placeholder="اكتب العنوان بالتفصيل (المدينة - الحي - الشارع - رقم المنزل)" class="form-textarea" rows="3"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="userEmail">البريد الإلكتروني (اختياري):</label>
+                <input type="email" id="userEmail" placeholder="example@email.com" class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="saveInfo">
+                    حفظ معلوماتي للمرة القادمة
+                </label>
+            </div>
+        </div>
+        
+        <p style="margin: 20px 0; font-weight: bold;" id="confirmTotal"></p>
+        <p style="margin-bottom: 20px; color: var(--gray); font-size: 0.9rem;">
+            بالضغط على "موافق" فأنت توافق على الشروط والأحكام وسيتم التواصل معك لتأكيد الطلب.
+        </p>
+        
+        <button class="btn" style="width: 100%; background-color: var(--primary);" onclick="confirmOrder()" id="confirmOrderBtn">موافق وتأكيد الطلب</button>
+        <button class="btn" style="width: 100%; margin-top: 10px; background-color: var(--gray);" onclick="closeConfirmModal()">إلغاء</button>
+    </div>
+</div>
+            </div>
+            <p>هل أنت متأكد من إتمام الطلب؟</p>
+            <!-- نص استفساري -->
+            <p style="margin: 15px 0; font-weight: bold;" id="confirmTotal"></p>
+
+            <p style="margin-bottom: 20px;">بالضغط على "موافق" فأنت توافق على الشروط والأحكام وسيتم خصم المبلغ من حسابك.</p>
+            <!-- نص توضيحي للشروط -->
+            <button class="btn" style="width: 100%; background-color: var(--primary);" onclick="confirmOrder()">موافق</button>
+
+            <button class="btn" style="width: 100%; margin-top: 10px; background-color: var(--gray);" onclick="closeConfirmModal()">إلغاء</button>
+
+        </div>
+    </div>
+    
+    <div id="notification" class="notification hidden"></div>
+
+
+  <!-- ملفات الجافاسكريبت -->
+    <script src="script (2).js"></script>
+    <!-- إضافة ملف دعم ذوي الهمم -->
+    <script src="accessibility.js"></script>
+
+
+
+
+
+<script>
+// إصلاح للوظائف الغير معرفة
+window.filterProducts = window.filterProducts || function() {
+    console.log('تم استدعاء filterProducts');
+};
+
+window.applyDiscount = window.applyDiscount || function() {
+    console.log('تم استدعاء applyDiscount');
+};
+
+window.checkout = window.checkout || function() {
+    console.log('تم استدعاء checkout');
+};
+
+window.sortProducts = window.sortProducts || function() {
+    console.log('تم استدعاء sortProducts');
+};
+</script>
+
+
+<script>
+// تثبيت الهيدر عند التمرير
+window.addEventListener('scroll', function() {
+    const header = document.querySelector('header');
+    if (window.scrollY > 100) {
+        header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+        header.style.backdropFilter = 'blur(10px)';
+        header.style.backgroundColor = 'rgba(37, 99, 235, 0.95)';
+    } else {
+        header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+        header.style.backdropFilter = 'none';
+        header.style.backgroundColor = '';
+    }
+});
+
+// إضافة تأثير عند إضافة/حذف منتج
+const originalAddToCart = window.addToCart;
+window.addToCart = function(productId) {
+    originalAddToCart(productId);
+    const cartSection = document.querySelector('.cart-summary');
+    if (cartSection) {
+        cartSection.classList.add('cart-updated');
+        setTimeout(() => {
+            cartSection.classList.remove('cart-updated');
+        }, 1000);
+    }
+};
+
+const originalRemoveFromCart = window.removeFromCart;
+window.removeFromCart = function(productId) {
+    originalRemoveFromCart(productId);
+    const cartSection = document.querySelector('.cart-summary');
+    if (cartSection) {
+        cartSection.classList.add('cart-removed');
+        setTimeout(() => {
+            cartSection.classList.remove('cart-removed');
+        }, 1000);
+    }
+};
+
+// إضافة تأثيرات CSS ديناميكية
+const style = document.createElement('style');
+style.textContent = `
+    .cart-updated {
+        animation: cartPulse 1s ease;
+    }
+    
+    .cart-removed {
+        animation: cartShake 0.5s ease;
+    }
+    
+    @keyframes cartPulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+        100% { transform: scale(1); }
+    }
+    
+    @keyframes cartShake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    /* تحسين عرض السلة على الجوال */
+    @media (max-width: 768px) {
+        .cart-summary {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: 0;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+            z-index: 999;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .cart-summary h3 {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 15px 0;
+            margin: -25px -25px 15px -25px;
+            padding: 15px 25px;
+            border-bottom: 1px solid #eee;
+            z-index: 1;
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
